@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#162B46">
+<meta name="description" content="グルメ学校試作・一般ユーザー向け。架空のお店を探し、保存し、食べ歩きノートを試せます。">
+<meta name="robots" content="noindex,nofollow">
+<title>グルメ学校試作</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/Yomogi-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./assets/styles.css">
+<script defer src="./assets/lucide-0.468.0.min.js"></script>
+<script defer src="./assets/app.js"></script>
+</head>
+<body>
+<aside class="public-notice" aria-label="このサイトについて"><details><summary>グルメ学校試作について</summary><p>一般ユーザー向けの画面を体験できる試作です。写真は生成画像、店舗・投稿は架空のサンプルです。実際の店舗案内や営業情報ではありません。</p><p>保存・ノート・部活への参加は、この端末のブラウザー内だけの記録です。ログイン、ほかの人への投稿、端末間の同期はありません。ブラウザーのデータを消すと記録も消えます。ノートは8件まで残せます。</p><p><a href="./licenses/YOMOGI-OFL.txt">よもぎフォント</a><a href="./licenses/LUCIDE-LICENSE.txt">アイコンのライセンス</a></p></details></aside>
+<div id="gs-afterclass">
+  <div class="gs-phone" lang="ja">
+    <header class="gs-header">
+      <button type="button" data-go="home" class="gs-wordmark" aria-label="グルメ学校 ホーム"><span class="gs-school-seal" aria-hidden="true">食</span><span>グルメ学校<small>おいしいを、持ち寄ろう。</small></span></button>
+      <span class="gs-prototype">グルメ学校試作</span>
+    </header>
+    <main>
+      <section data-screen="home" aria-label="ホーム">
+        <div class="gs-intro gs-pad"><div><span class="gs-eyebrow">きょうの寄り道</span><h1 class="gs-hand">放課後の、ひと皿。</h1></div><span class="gs-toast" aria-hidden="true"><span class="gs-toast-face"></span><span class="gs-toast-book"></span></span></div>
+        <div class="gs-feed-label gs-pad"><span class="gs-active-label">みんなの発見</span><button type="button" data-go="clubs">食の部活<i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+        <article>
+          <button type="button" class="gs-photo-link" data-detail aria-label="フレンチトーストの写真から喫茶こもれびを見る"><img class="gs-main-photo" data-photo src="./assets/cafe-photo.jpg" alt="試作の生成写真。木のテーブルにフレンチトーストとコーヒー"><span class="gs-photo-note gs-hand">午後は、甘やかして。</span><span class="gs-photo-credit">生成写真・架空のお店</span></button>
+          <div class="gs-post gs-pad">
+            <div class="gs-author"><span class="gs-avatar gs-hand" aria-hidden="true">こ</span><span><b>こはる</b><small>喫茶店部のノート · 投稿サンプル</small></span><button type="button" class="gs-icon-button" data-like aria-label="この投稿にいいね" aria-pressed="false"><i data-lucide="heart" aria-hidden="true"></i></button></div>
+            <p>端っこはカリッ、中はふわっ。<br>今日は、時計を見ない午後にしよう。</p>
+            <div class="gs-shop-line"><button type="button" data-detail class="gs-store-link"><i data-lucide="map-pin" aria-hidden="true"></i><span><b>喫茶こもれび</b><small>駅周辺 / 喫茶店</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button><button type="button" class="gs-save" data-save aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i><span>保存</span></button></div>
+          </div>
+        </article>
+        <div class="gs-club-strip gs-pad" aria-label="食の部活">
+          <div class="gs-section-line"><h2>放課後の部室</h2><span class="gs-hand gs-aside">好きが合う、っていい。</span></div>
+          <div class="gs-club-grid"><button type="button" data-club="喫茶店部"><span class="gs-club-seal gs-seal-coffee gs-hand">喫茶<br>店部</span><small>一杯を、ゆっくり</small></button><button type="button" data-club="麺部"><span class="gs-club-seal gs-seal-noodle gs-hand">麺<span>部</span></span><small>次の一杯へ</small></button><button type="button" data-club="洋食部"><span class="gs-club-seal gs-seal-western gs-hand">洋食<br>部</span><small>いつものごちそう</small></button></div>
+        </div>
+        <button type="button" class="gs-assignment" data-go="theme"><span><small>今月の課題</small><b class="gs-hand">喫茶店で、ひと息。</b><small data-theme-caption>一軒見つけて、ひとこと残そう。</small></span><span class="gs-ticket-number" aria-hidden="true">十<br>月</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      </section>
+
+      <section data-screen="search" hidden aria-label="お店を探す" class="gs-pad gs-page">
+        <span class="gs-eyebrow">次の「行きたい」を見つける</span><h1>お店を探す</h1>
+        <form class="gs-search-form" id="gs-search-form"><label for="gs-query">料理・お店の名前</label><div class="gs-search-box"><i data-lucide="search" aria-hidden="true"></i><input id="gs-query" type="search" placeholder="喫茶店、コーヒーなど" autocomplete="off"><button type="button" id="gs-submit-search" aria-label="検索する"><i data-lucide="arrow-right" aria-hidden="true"></i></button></div><label for="gs-area">エリア</label><select id="gs-area"><option value="all">すべてのエリア</option><option value="station">駅周辺</option><option value="street">商店街</option></select></form>
+        <div class="gs-chips" aria-label="料理から探す"><button type="button" data-keyword="" aria-pressed="true">すべて</button><button type="button" data-keyword="喫茶店" aria-pressed="false">喫茶店</button><button type="button" data-keyword="ラーメン" aria-pressed="false">ラーメン</button><button type="button" data-keyword="洋食" aria-pressed="false">洋食</button></div>
+        <div class="gs-section-line"><h2>お店</h2><span id="gs-result-count" class="gs-meta" aria-live="polite">1軒 · 架空のサンプル</span></div>
+        <button type="button" class="gs-result" id="gs-search-result" data-detail><img data-photo src="./assets/cafe-photo.jpg" alt="フレンチトーストとコーヒー"><span><small>駅周辺 / 喫茶店</small><b>喫茶こもれび</b><span class="gs-hand">ひとりの午後にも。</span></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+        <div class="gs-empty" id="gs-search-empty" hidden><span class="gs-toast" aria-hidden="true"><span class="gs-toast-face"></span><span class="gs-toast-book"></span></span><h2 class="gs-hand">まだ、見つからないみたい。</h2><p>この試作のお店は、喫茶店の一軒です。<br>条件を変えて探してみてね。</p><button type="button" class="gs-secondary" id="gs-clear-search">条件をリセット</button></div>
+        <div class="gs-discovery"><span class="gs-hand">こんな寄り道、どう？</span><h2>ひとりで過ごす、喫茶時間。</h2><p>静かな一杯を楽しむ、お店リスト。</p><button type="button" class="gs-text-link" data-go="list">リストを見る<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+      </section>
+
+      <section data-screen="detail" hidden aria-label="お店の詳細">
+        <div class="gs-pad"><button type="button" class="gs-back" id="gs-detail-back"><i data-lucide="arrow-left" aria-hidden="true"></i><span>戻る</span></button></div>
+        <img class="gs-detail-photo" data-photo src="./assets/cafe-photo.jpg" alt="架空の喫茶こもれびの料理イメージ。生成写真">
+        <div class="gs-pad gs-detail-body"><span class="gs-eyebrow">駅周辺 / 喫茶店 · 架空の店舗</span><h1>喫茶こもれび</h1><p>焼きたてのフレンチトーストと、<br>ゆっくり淹れたコーヒーを。</p><div class="gs-action-row"><button type="button" class="gs-primary gs-save" data-save aria-pressed="false"><i data-lucide="bookmark" aria-hidden="true"></i><span>行きたい店に保存</span></button></div><button type="button" class="gs-note-entry" data-write><i data-lucide="notebook-pen" aria-hidden="true"></i><span>食べたあとは、ノートに。<small>今日のひと皿を残す</small></span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        <div class="gs-section-line"><h2>お店のこと</h2><span class="gs-hand gs-aside">行く前に、ひと確認。</span></div><dl class="gs-details"><div><dt>エリア</dt><dd>駅周辺（サンプル）</dd></div><div><dt>ジャンル</dt><dd>喫茶店・スイーツ</dd></div><div><dt>住所・営業日時</dt><dd>試作のため掲載していません</dd></div><div><dt>メニュー・料金</dt><dd>実在する営業情報はありません</dd></div></dl><p class="gs-meta">写真と紹介文は画面確認用のサンプルです。</p></div>
+      </section>
+
+      <section data-screen="saved" hidden aria-label="保存したお店" class="gs-pad gs-page">
+        <span class="gs-eyebrow">次の寄り道、ここにしよう。</span><h1>行きたいお店<span class="gs-title-count" data-saved-count>0</span></h1>
+        <div id="gs-saved-empty" class="gs-empty"><span class="gs-toast" aria-hidden="true"><span class="gs-toast-face"></span><span class="gs-toast-book"></span></span><h2 class="gs-hand">気になる一軒を、とっておこう。</h2><p>写真やお店の「保存」を押すと、<br>ここから、いつでも見返せます。</p><button type="button" class="gs-primary" data-go="search">お店を探す<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+        <div id="gs-saved-content" hidden><p class="gs-hand gs-saved-note">おいしい予定が、ひとつ。</p><button type="button" class="gs-result" data-detail><img data-photo src="./assets/cafe-photo.jpg" alt="保存した喫茶こもれびの料理イメージ"><span><small>駅周辺 / 喫茶店</small><b>喫茶こもれび</b><span class="gs-hand">次のお休みに。</span></span><i data-lucide="chevron-right" aria-hidden="true"></i></button><button type="button" class="gs-text-link gs-remove" id="gs-remove-save">保存を外す</button></div>
+      </section>
+
+      <section data-screen="note" hidden aria-label="食べ歩きノート" class="gs-pad gs-page">
+        <span class="gs-eyebrow">あの味を、わたしの言葉で。</span><h1>食べ歩きノート</h1>
+        <div id="gs-note-success" class="gs-success" hidden><span class="gs-stamp gs-hand">記録<br>できた！</span><div><h2 class="gs-hand">ごちそうさまを、残せたね。</h2><p>あなたのノートに追加しました。</p></div><button type="button" class="gs-text-link" id="gs-another-note">もう一皿を記録<i data-lucide="plus" aria-hidden="true"></i></button><button type="button" class="gs-text-link" data-go="my">学生証を見る<i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+        <form id="gs-note-form" class="gs-notepaper"><span class="gs-notebook-label gs-hand">きょうのおいしい記録</span><label for="gs-note-shop">お店の名前</label><input id="gs-note-shop" name="shop" required maxlength="40" placeholder="例：喫茶こもれび"><label for="gs-note-dish">食べたもの</label><input id="gs-note-dish" name="dish" required maxlength="40" placeholder="例：フレンチトースト"><label for="gs-note-text">ひとこと</label><textarea id="gs-note-text" name="text" required maxlength="200" rows="3" placeholder="カリッとした端っこが、好きだった。"></textarea><p class="gs-meta">このブラウザーだけに保存します。公開・送信されません。</p><button type="button" id="gs-submit-note" class="gs-primary">ノートに残す<i data-lucide="check" aria-hidden="true"></i></button></form>
+        <div class="gs-section-line"><h2>わたしのノート</h2><span class="gs-meta" data-note-count>0件</span></div><div id="gs-note-list"></div><p class="gs-hand gs-aside" id="gs-no-notes">最初の一頁は、好きな一皿から。</p>
+      </section>
+
+      <section data-screen="my" hidden aria-label="マイページ" class="gs-pad gs-page">
+        <span class="gs-eyebrow">好きな味が、わたしらしさ。</span><h1>わたしの学生証</h1>
+        <div class="gs-student-card"><div class="gs-student-top"><span>グルメ学校</span><span class="gs-hand">学生証</span></div><div class="gs-student-body"><span class="gs-toast" aria-hidden="true"><span class="gs-toast-face"></span><span class="gs-toast-book"></span></span><div><small>食べ歩き一年生</small><b>あなた</b><span class="gs-hand">おいしい寄り道、勉強中。</span></div></div><div class="gs-student-bottom"><span>わたしのノート <b data-profile-notes>0</b> 件</span><span>行きたいお店 <b data-saved-count>0</b> 軒</span></div></div>
+        <div class="gs-section-line"><h2>味のプロフィール</h2><span class="gs-meta">複数選択できます</span></div><div class="gs-chips gs-tastes"><button type="button" data-taste="喫茶店" aria-pressed="false">喫茶店</button><button type="button" data-taste="麺料理" aria-pressed="false">麺料理</button><button type="button" data-taste="洋食" aria-pressed="false">洋食</button><button type="button" data-taste="甘いもの" aria-pressed="false">甘いもの</button><button type="button" data-taste="ひとりごはん" aria-pressed="false">ひとりごはん</button></div>
+        <div class="gs-section-line"><h2>食べ歩きの足あと</h2></div><div class="gs-footsteps"><span class="gs-stamp gs-hand" id="gs-first-stamp">はじめの<br>一頁</span><div><b id="gs-stamp-title">最初のノートを待っています</b><p id="gs-stamp-copy">一皿を記録すると、スタンプがつきます。</p><button type="button" class="gs-text-link" data-go="note">ノートへ<i data-lucide="arrow-right" aria-hidden="true"></i></button></div></div>
+        <div class="gs-section-line"><h2>わたしの部活</h2></div><p id="gs-my-clubs" class="gs-hand">まだ入部していません。</p><button type="button" class="gs-text-link" data-go="clubs">部室をのぞく<i data-lucide="arrow-right" aria-hidden="true"></i></button><button type="button" class="gs-theme-row" data-go="theme"><span><small>今月の課題</small><b>喫茶店で、ひと息。</b><small data-theme-caption>一軒見つけて、ひとこと残そう。</small></span><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+      </section>
+
+      <section data-screen="clubs" hidden aria-label="食の部活" class="gs-pad gs-page">
+        <button type="button" class="gs-back" data-go="home"><i data-lucide="arrow-left" aria-hidden="true"></i>ホーム</button><span class="gs-eyebrow">同じ「好き」の、となりに。</span><h1>放課後の部室</h1><div class="gs-chips" aria-label="部活を選ぶ"><button type="button" data-club="喫茶店部" aria-pressed="true">喫茶店部</button><button type="button" data-club="麺部" aria-pressed="false">麺部</button><button type="button" data-club="洋食部" aria-pressed="false">洋食部</button></div><div class="gs-club-room"><span class="gs-room-seal gs-hand" id="gs-club-seal">喫茶<br>店部</span><h2 id="gs-club-name">喫茶店部</h2><p class="gs-hand" id="gs-club-description">一杯のコーヒーと、<br>なにもしない時間が好き。</p><button type="button" class="gs-primary" id="gs-join-club" aria-pressed="false">この部活に入る<i data-lucide="plus" aria-hidden="true"></i></button></div><div class="gs-section-line"><h2>部活のノート</h2><span class="gs-meta">投稿サンプル</span></div><button type="button" class="gs-result" id="gs-club-post" data-detail><img data-photo src="./assets/cafe-photo.jpg" alt="喫茶店部のノートの料理イメージ"><span><small>こはるの寄り道</small><b>喫茶こもれび</b><span class="gs-hand">午後は、甘やかして。</span></span><i data-lucide="chevron-right" aria-hidden="true"></i></button><p id="gs-club-empty" class="gs-hand gs-aside" hidden>この部活のノートは、これから。</p><button type="button" class="gs-note-entry" data-go="note"><i data-lucide="notebook-pen" aria-hidden="true"></i><span>わたしの一皿も、残そう。</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      </section>
+
+      <section data-screen="theme" hidden aria-label="今月の課題" class="gs-pad gs-page">
+        <button type="button" class="gs-back" data-go="home"><i data-lucide="arrow-left" aria-hidden="true"></i>ホーム</button><div class="gs-theme-sheet"><span class="gs-eyebrow">十月 / 食べ歩きの課題</span><h1 class="gs-hand">喫茶店で、<br>ひと息。</h1><p>気になっていた一軒へ。<br>おいしい一口や、心地よかった時間を<br>ノートに残してみよう。</p><span class="gs-toast" aria-hidden="true"><span class="gs-toast-face"></span><span class="gs-toast-book"></span></span><button type="button" class="gs-primary" id="gs-join-theme" aria-pressed="false">この課題に参加する<i data-lucide="plus" aria-hidden="true"></i></button></div><ol class="gs-task-steps"><li><span class="gs-hand">一</span><div><b>気になる喫茶店を探す</b><button type="button" class="gs-text-link" id="gs-theme-search">喫茶店を探す<i data-lucide="arrow-right" aria-hidden="true"></i></button></div></li><li><span class="gs-hand">二</span><div><b>お店で、一杯を楽しむ</b><p>好きな時間に、自分のペースで。</p></div></li><li><span class="gs-hand">三</span><div><b>ひとこと、ノートに残す</b><button type="button" class="gs-text-link" data-write>ノートを書く<i data-lucide="arrow-right" aria-hidden="true"></i></button></div></li></ol><p class="gs-meta">参加状態は試作内の表示です。特典・ポイントは未設定です。</p>
+      </section>
+
+      <section data-screen="list" hidden aria-label="みんなのお店リスト" class="gs-pad gs-page"><button type="button" class="gs-back" data-go="search"><i data-lucide="arrow-left" aria-hidden="true"></i>お店探し</button><span class="gs-eyebrow">みんなのお店リスト · サンプル</span><h1 class="gs-hand">ひとりで過ごす、<br>喫茶時間。</h1><p>本を一冊、かばんに入れて。<br>静かな午後を楽しむための一軒。</p><button type="button" class="gs-result" data-detail><img data-photo src="./assets/cafe-photo.jpg" alt="リスト内の架空の店舗の料理イメージ"><span><small>駅周辺 / 喫茶店</small><b>喫茶こもれび</b><span class="gs-hand">コーヒーの香りに、ひと息。</span></span><i data-lucide="chevron-right" aria-hidden="true"></i></button></section>
+    </main>
+    <p id="gs-status" class="gs-status" role="status" aria-live="polite">写真・店舗・投稿は架空のサンプルです。</p>
+    <nav class="gs-bottom-nav" aria-label="メインメニュー"><button type="button" data-nav="home" aria-current="page"><span><i data-lucide="house" aria-hidden="true"></i></span>ホーム</button><button type="button" data-nav="search"><span><i data-lucide="search" aria-hidden="true"></i></span>探す</button><button type="button" data-nav="saved"><span><i data-lucide="bookmark" aria-hidden="true"></i></span>保存</button><button type="button" data-nav="note"><span><i data-lucide="notebook-pen" aria-hidden="true"></i></span>ノート</button><button type="button" data-nav="my"><span><i data-lucide="user-round" aria-hidden="true"></i></span>マイ</button></nav>
+  </div>
+</div>
+<noscript><p class="public-notice">保存・検索・ノートを試すには、ブラウザーのJavaScriptを有効にしてください。</p></noscript>
+</body>
+</html>

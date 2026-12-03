@@ -211,67 +211,72 @@ dialog::backdrop {background:#20140fc9}
 .content-jumps a {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:650}
 .content-jumps a:hover,.school-text-link:hover,.footer-links a:hover {text-decoration:underline;text-underline-offset:4px}
 .content-jumps .icon {width:15px;color:#77513b}
-.school-section,.school-life {--school-ink:#293b51;--school-rule:#a488624b;color:var(--school-ink)}
-.school-section {padding:clamp(22px,3.2vw,44px);margin-bottom:22px;background:#f8efdf;border:1px solid var(--school-rule);border-radius:18px}
-.school-section h2,.school-life h2,.owner-panel h2 {font:700 clamp(28px,3.4vw,44px)/1.2 var(--serif);letter-spacing:.03em;margin:0}
-.intro-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:26px}
-.intro-layout p {max-width:41em;margin:0;color:#5b4536;line-height:1.85}
-.school-flow {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:27px 0 0;padding:0;gap:12px}
-.school-flow li {display:flex;flex-direction:column;align-items:start;gap:7px;min-width:0;padding:17px 15px 7px;background:#fff9ef;border:1px solid var(--school-rule);border-radius:12px}
-.school-flow li:nth-child(2) {background:#f0eddd}
-.school-flow li:nth-child(3) {background:#f9ecd2}
-.school-flow li:nth-child(4) {background:#f5e9e0}
-.school-flow .flow-icon {height:34px;width:34px;padding:7px;border-radius:10px;background:#ede2c7;color:var(--school-ink);margin-bottom:3px}
-.school-flow li:nth-child(2) .flow-icon {background:#dce5d7;color:#2c4c43}
-.school-flow li:nth-child(3) .flow-icon {background:#f1d998;color:#6e4828}
-.school-flow li:nth-child(4) .flow-icon {background:#ecdace;color:#70392f}
-.school-flow h3,.school-life h3 {font:700 24px/1.35 var(--serif);margin:0}
-.school-flow p {font-size:14px;color:#5e493d;margin:0}
+.school-guide {
+  --school-ink:#293b51;--school-rule:#ab8d624e;--school-copy:#5e493d;
+  --school-accent:#f0deab;padding:clamp(22px,3.4vw,46px);margin-bottom:42px;
+  color:var(--school-ink);background:#f9f1e3;border:1px solid var(--school-rule);border-radius:18px;
+}
+.school-guide h2,.owner-panel h2 {font:700 clamp(28px,3.4vw,44px)/1.2 var(--serif);letter-spacing:.03em;margin:0}
+.guide-pair {display:grid;grid-template-columns:minmax(214px,1fr) minmax(0,2.35fr);gap:clamp(21px,3.2vw,43px)}
+.guide-intro {align-items:center}
+.guide-intro p,.chapter-heading p {margin:0;color:var(--school-copy);line-height:1.8}
+.guide-intro p {max-width:43em}
+.guide-chapter {border-top:1px solid var(--school-rule);margin-top:29px;padding-top:30px;align-items:start}
+.chapter-heading p {font-size:14px;margin-top:10px;max-width:27em}
+.chapter-heading .official-action {margin-top:14px}
+.school-flow,.club-list {list-style:none;padding:0;margin:0;display:grid}
+.school-flow {grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:1px solid var(--school-rule)}
+.school-flow li {display:flex;flex-direction:column;align-items:start;min-width:0;gap:6px;padding:18px 14px 0 0}
+.school-flow li + li {border-left:1px solid var(--school-rule);padding-left:15px}
+.school-flow .flow-icon {height:32px;width:32px;padding:6px;background:var(--school-accent);color:var(--school-ink);border-radius:8px;margin:0 0 1px}
+.school-guide h3 {font:700 23px/1.35 var(--serif);margin:0}
+.school-flow p,.student-pass p,.detour-copy p,.challenge-copy>p:not(.challenge-label) {font-size:14px;color:var(--school-copy);margin:0}
 .school-text-link {display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;padding:0;background:none;border:0;color:var(--pine);font-size:13px;font-weight:750;text-align:left}
 .school-flow .school-text-link {margin-top:auto}
 .school-text-link .icon {width:16px;height:16px}
-.school-life {display:grid;gap:20px;padding:0 0 54px}
-.school-tools {display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:20px}
-.notebook-panel {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;border-radius:16px;overflow:hidden;background:#f2e2c4;border:1px solid var(--school-rule)}
-.notebook-copy {padding:clamp(20px,3vw,38px)}
-.notebook-copy > p {margin:13px 0;color:#594336;line-height:1.78;font-size:14px}
-.notebook-page {display:flex;flex-direction:column;justify-content:center;margin:0;padding:clamp(18px,2.5vw,30px);background:repeating-linear-gradient(#fff9ed 0,#fff9ed 32px,#e6d4ab 33px,#fff9ed 34px);border-left:1px solid var(--school-rule)}
-.notebook-page figcaption {color:#68503b;font-size:13px;font-weight:700;margin-bottom:9px}
-.notebook-page dl {margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 11px;line-height:1.55}
+.school-tools {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:20px;align-items:center}
+.notebook-page {
+  margin:0;padding:14px 17px 15px;
+  background:repeating-linear-gradient(#fff8eb 0,#fff8eb 29px,#e4d2b44f 30px,#fff8eb 31px);
+  border-left:2px solid #d6b67d;
+}
+.notebook-page figcaption {font-size:12px;color:#68503b;font-weight:700;margin-bottom:8px}
+.notebook-page dl {margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 11px;line-height:1.55}
 .notebook-page dt {font-size:12px;font-weight:750;color:#594336;padding-top:3px}
-.notebook-page dd {font:600 17px/1.58 var(--serif);margin:0}
-.student-pass {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:13px;min-width:0;padding:clamp(19px,2.6vw,32px);border-radius:16px;background:linear-gradient(145deg,#2e4560,#1c2e45);color:#f8efdf}
-.student-heading {display:flex;align-items:center;gap:11px}
-.student-heading>img {width:43px;height:43px;flex:none;border-radius:50%;border:1px solid #fae0a170}
-.student-pass h3 {color:#fff6e4}
-.student-pass p {margin:0;color:#f3e7d7;font-size:14px}
-.student-pass .school-text-link {color:#f7dc9c}
-.student-pass :focus-visible {outline-color:#ffdb93}
-.club-room {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.7fr);align-items:center;gap:20px;padding:clamp(22px,3.1vw,40px);background:#f3e9d6;border:1px solid var(--school-rule);border-radius:16px}
-.club-room-intro p {margin:12px 0 0;max-width:25em;color:#5e493d;font-size:14px}
-.club-list {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;margin:0}
-.club-tile {display:grid;justify-items:center;align-content:start;gap:13px;min-width:0;min-height:138px;padding:13px 5px 9px;text-align:center;border:1px solid #b49b733b;border-radius:12px;background:#fff9ece0;color:var(--school-ink)}
-.club-tile:hover {border-color:#8e693e;background:#fff4d8}
-.club-badge {width:72px;height:70px;display:grid;align-content:center;justify-items:center;gap:1px;background:#fce9b1;border:1px solid #34465c;color:#263d57;border-radius:50%;transform:rotate(-8deg);font:700 19px/1.07 var(--serif);letter-spacing:.06em}
-.club-badge>span {font-size:17px}
-.club-tile .noodle {border-radius:9px;transform:rotate(7deg);background:#f4e1a3}
-.club-tile .western {border-radius:36px 36px 11px 11px;transform:rotate(-5deg);background:#f9e6b8}
-.club-caption {font-size:12px;color:#5e493d;line-height:1.45}
-.field-notes {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
-.detour-card,.challenge-card {position:relative;min-width:0;border-radius:16px;border:1px solid var(--school-rule);overflow:hidden}
-.detour-card {display:grid;grid-template-columns:minmax(0,1fr) 31%;background:#f4e7de}
-.detour-copy,.challenge-copy {padding:clamp(21px,3vw,35px)}
-.detour-copy p,.challenge-copy > p:not(.challenge-label) {margin:10px 0;color:#5b4537;font-size:14px}
-.detour-image {margin:0;position:relative;min-height:164px}
-.detour-image img {position:absolute;inset:0;height:100%;object-position:46% 60%}
-.note-author {display:flex;align-items:center;gap:8px;margin-top:14px;color:#34465b;font-size:12px}
+.notebook-page dd {font:600 16px/1.58 var(--serif);margin:0}
+.student-pass {padding:0 0 0 17px;border-left:1px solid var(--school-rule)}
+.student-heading {display:flex;align-items:center;gap:8px}
+.student-heading>img {width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--school-rule)}
+.student-pass h3 {font-size:21px}
+.student-pass p {margin-top:7px}
+.club-list {grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.club-list li + li {border-left:1px solid var(--school-rule)}
+.club-tile {
+  display:grid;justify-items:center;align-content:start;gap:9px;min-width:0;min-height:99px;
+  padding:7px 4px 3px;text-align:center;color:var(--school-ink);
+}
+.club-tile:hover .club-caption {text-decoration:underline;text-underline-offset:4px}
+.club-tile:hover .club-badge {background:#fae6ac}
+.club-badge {
+  width:63px;height:62px;display:grid;align-content:center;justify-items:center;gap:1px;
+  background:var(--school-accent);border:1px solid #31465b;color:var(--school-ink);
+  border-radius:50%;transform:rotate(-7deg);font:700 17px/1.06 var(--serif);letter-spacing:.045em;
+}
+.club-badge>span {font-size:16px}
+.club-tile .noodle {border-radius:8px;transform:rotate(7deg)}
+.club-tile .western {border-radius:32px 32px 8px 8px;transform:rotate(-5deg)}
+.club-caption {font-size:12px;color:var(--school-copy);line-height:1.48}
+.field-notes {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;margin-top:15px;padding-top:17px;border-top:1px solid var(--school-rule)}
+.detour-card {display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:10px;align-items:start}
+.detour-copy p,.challenge-copy>p:not(.challenge-label) {margin-top:7px}
+.detour-image {margin:3px 0 0}
+.detour-image img {width:100%;height:auto;aspect-ratio:5/6;border-radius:5px;object-position:45% 60%}
+.note-author {display:flex;align-items:center;gap:7px;margin-top:10px;color:#3e5264;font-size:11px}
 .note-author strong {display:block}
-.note-initial {display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:50%;background:#f4d99a;color:#283d53;font:700 15px/1 var(--serif)}
-.challenge-card {background:linear-gradient(145deg,#faedc4,#eedaa4)}
-.challenge-copy {position:relative;z-index:1}
-.challenge-label {margin:0 0 5px;color:#644628;font-size:12px;font-weight:750;letter-spacing:.09em}
-.challenge-card>.icon {position:absolute;right:-9px;bottom:-12px;width:133px;height:133px;stroke-width:.75;color:#9d763e44;transform:rotate(-13deg);pointer-events:none}
-.challenge-card .school-text-link {margin-top:2px}
+.note-initial {display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;background:var(--school-accent);color:var(--school-ink);font:700 13px/1 var(--serif)}
+.challenge-card {border-left:1px solid var(--school-rule);padding-left:16px}
+.challenge-label {display:flex;align-items:center;gap:5px;margin:0 0 4px;color:#6d4c29;font-size:12px;font-weight:750;letter-spacing:.045em}
+.challenge-label .icon {width:15px;height:15px}
 .owner-section {padding:0 0 62px}
 .owner-panel {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch;background:#522a22;color:var(--cream);overflow:hidden;border-radius:16px}
 .owner-panel h2 {text-wrap:balance}
@@ -288,38 +293,37 @@ dialog::backdrop {background:#20140fc9}
 .official-action {margin-top:3px;background:var(--pine);color:var(--cream)}
 .official-action:hover {background:#132f27}
 @media (min-width:771px) and (max-width:960px) {
-  .school-tools {grid-template-columns:minmax(0,1fr)}
-  .student-pass {min-height:175px}
-  .club-room {grid-template-columns:minmax(0,.82fr) minmax(0,1.6fr)}
+  .school-tools,.field-notes {grid-template-columns:minmax(0,1fr);gap:13px}
+  .student-pass,.challenge-card {border-left:0;border-top:1px solid var(--school-rule);padding:13px 0 0}
   .owner-copy .actions {gap:8px}
 }
 @media (max-width:770px) {
   .content-jumps .shell {justify-content:space-between;column-gap:12px}
   .content-jumps a {font-size:12px}
   .content-jumps .icon {width:13px}
-  .school-section {padding:18px 14px;margin-bottom:15px}
-  .intro-layout {grid-template-columns:1fr;gap:9px}
-  .intro-layout p {font-size:14px}
-  .school-flow {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;gap:8px}
-  .school-flow li {padding:12px 9px 4px;gap:5px}
-  .school-flow h3,.school-life h3 {font-size:20px}
-  .school-flow p {font-size:13px}
+  .school-guide {padding:19px 15px 23px;margin-bottom:26px}
+  .guide-pair,.school-tools,.field-notes,.owner-panel {grid-template-columns:minmax(0,1fr)}
+  .guide-pair {gap:12px}
+  .guide-intro p {font-size:14px}
+  .guide-chapter {margin-top:18px;padding-top:20px}
+  .chapter-heading p {margin-top:6px}
+  .chapter-heading .official-action {margin-top:9px}
+  .school-flow {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+  .school-flow li {padding:11px 7px 2px 0;gap:4px}
+  .school-flow li + li {padding-left:10px}
+  .school-flow li:nth-child(3) {border-left:0;padding-left:0}
+  .school-flow li:nth-child(n+3) {border-top:1px solid var(--school-rule)}
+  .school-guide h3 {font-size:20px}
+  .school-flow p,.student-pass p,.detour-copy p,.challenge-copy>p:not(.challenge-label) {font-size:13px}
   .school-flow .school-text-link {font-size:12px}
-  .school-tools,.notebook-panel,.club-room,.field-notes,.owner-panel {grid-template-columns:1fr}
   .school-tools,.field-notes {gap:12px}
-  .notebook-page {border-left:none;border-top:1px solid var(--school-rule)}
-  .notebook-page dd {font-size:16px}
-  .school-life,.owner-section {padding-bottom:38px}
-  .school-life {gap:14px}
-  .club-room {gap:14px;padding:18px 13px}
-  .club-room-intro p {margin-top:8px}
-  .club-list {gap:6px}
-  .club-tile {min-height:124px;padding:10px 3px 8px;gap:11px}
-  .club-badge {width:60px;height:59px;font-size:17px}
-  .club-badge>span {font-size:15px}
+  .notebook-page {padding:12px 10px}
+  .notebook-page dd {font-size:15px}
+  .student-pass,.challenge-card {border-left:0;border-top:1px solid var(--school-rule);padding:12px 0 0}
+  .club-badge {width:56px;height:55px;font-size:16px}
+  .club-badge>span {font-size:14px}
   .club-caption {font-size:11px}
-  .detour-card {grid-template-columns:minmax(0,1fr) 28%}
-  .detour-copy,.challenge-copy {padding:18px 13px}
+  .owner-section {padding-bottom:38px}
   .owner-photo {min-height:180px}
   .footer-links {gap:0 14px}
 }
@@ -402,11 +406,11 @@ dialog::backdrop {background:#20140fc9}
     <div class="cards" id="shop-cards"></div>
     <p class="empty" id="no-matches" aria-live="polite" hidden>条件に合うお店がありません。</p>
   </section>
-  <section class="shell school-section" id="about" aria-labelledby="about-title">
-    <div class="intro-layout">
+  <section class="shell school-guide" id="about" aria-labelledby="about-title">
+    <header class="guide-pair guide-intro">
       <h2 id="about-title">グルメ学校とは</h2>
       <p>料理の写真から気になる一軒を見つけて、食べたひと皿を自分の言葉で残す。グルメ学校は、お店との出会いと食べ歩きの記録を楽しむサイトです。</p>
-    </div>
+    </header>
     <ol class="school-flow">
       <li>
         <i class="flow-icon" data-lucide="search" aria-hidden="true"></i>
@@ -433,66 +437,65 @@ dialog::backdrop {background:#20140fc9}
         <a class="school-text-link" href="#school-life">ノートの使い方<i data-lucide="arrow-right" aria-hidden="true"></i></a>
       </li>
     </ol>
-  </section>
-  <section class="shell school-life" id="school-life" aria-labelledby="school-life-title">
-    <div class="school-tools">
-      <div class="notebook-panel">
-        <div class="notebook-copy">
-          <h2 id="school-life-title">食べ歩きノート</h2>
-          <p>店名、食べた料理、心に残ったこと。あとで見返したいひと皿を、公式サイトの「ノート」に書き留められます。</p>
-          <a class="action official-action" href="https://gurumegakkou.com/">公式サイトを開く<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </div>
+    <section class="guide-pair guide-chapter" id="school-life" aria-labelledby="school-life-title">
+      <header class="chapter-heading">
+        <h2 id="school-life-title">食べ歩きノート</h2>
+        <p>店名、食べた料理、心に残ったこと。あとで見返したいひと皿を、公式サイトの「ノート」に書き留められます。</p>
+        <a class="action official-action" href="https://gurumegakkou.com/">公式サイトを開く<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </header>
+      <div class="school-tools">
         <figure class="notebook-page">
-          <figcaption>ノートの記入例</figcaption>
-          <dl>
-            <dt>お店の名前</dt><dd>喫茶こもれび</dd>
-            <dt>食べたもの</dt><dd>焼きたてのトーストとコーヒー</dd>
-            <dt>ひとこと</dt><dd>端はカリッと、中はふんわり。午後の休憩にまた寄りたい。</dd>
-          </dl>
-        </figure>
+            <figcaption>ノートの記入例</figcaption>
+            <dl>
+              <dt>お店の名前</dt><dd>喫茶こもれび</dd>
+              <dt>食べたもの</dt><dd>焼きたてのトーストとコーヒー</dd>
+              <dt>ひとこと</dt><dd>端はカリッと、中はふんわり。午後の休憩にまた寄りたい。</dd>
+            </dl>
+          </figure>
+        <article class="student-pass">
+          <div class="student-heading"><img data-image="logo" alt="" width="43" height="43" loading="lazy"><h3>わたしの学生証</h3></div>
+          <p>保存したお店や、食べ歩きの記録を見返せます。公式サイトでは、最初のノートを書くとスタンプがつきます。</p>
+          <button class="school-text-link" type="button" data-panel="my">学生証を見る<i data-lucide="arrow-right" aria-hidden="true"></i></button>
+        </article>
       </div>
-      <article class="student-pass">
-        <div class="student-heading"><img data-image="logo" alt="" width="43" height="43" loading="lazy"><h3>わたしの学生証</h3></div>
-        <p>保存したお店や、食べ歩きの記録を見返せます。公式サイトでは、最初のノートを書くとスタンプがつきます。</p>
-        <button class="school-text-link" type="button" data-panel="my">学生証を見る<i data-lucide="arrow-right" aria-hidden="true"></i></button>
-      </article>
-    </div>
-    <section class="club-room" id="club-room" aria-labelledby="club-room-title">
-      <div class="club-room-intro">
+    </section>
+    <section class="guide-pair guide-chapter club-room" id="club-room" aria-labelledby="club-room-title">
+      <header class="chapter-heading">
         <h2 id="club-room-title">放課後の部室</h2>
         <p>部活の印を選ぶと、気分に合うひと皿を探せます。</p>
+      </header>
+      <div class="club-content">
+        <ul class="club-list">
+          <li><a class="club-tile" href="#discover" data-search data-browse-genre="喫茶店">
+            <span class="club-badge">喫茶店<span>部</span></span><span class="club-caption">一杯を、ゆっくり</span>
+          </a></li>
+          <li><a class="club-tile" href="#discover" data-search data-browse-query="ナポリタン">
+            <span class="club-badge noodle">麺<span>部</span></span><span class="club-caption">次の一皿へ</span>
+          </a></li>
+          <li><a class="club-tile" href="#discover" data-search data-browse-genre="洋食">
+            <span class="club-badge western">洋食<span>部</span></span><span class="club-caption">いつものごちそう</span>
+          </a></li>
+        </ul>
+        <div class="field-notes">
+          <article class="detour-card">
+            <div class="detour-copy">
+              <h3>きょうの寄り道</h3>
+              <p>窓ぎわの席で、焼きたての甘い香り。今日は時計を見ない午後にしよう。</p>
+              <div class="note-author"><span class="note-initial" aria-hidden="true">こ</span><div><strong>こはる</strong>喫茶店部のノート例</div></div>
+            </div>
+            <figure class="detour-image"><img data-image="interior" alt="" width="640" height="427" loading="lazy"></figure>
+          </article>
+          <article class="challenge-card">
+            <div class="challenge-copy">
+              <p class="challenge-label"><i data-lucide="coffee" aria-hidden="true"></i>食べ歩きの課題</p>
+              <h3>喫茶店で、ひと息。</h3>
+              <p>気になっていた喫茶店へ。心地よかったひとときを、ノートにひとこと。</p>
+              <a class="school-text-link" href="#discover" data-search data-browse-genre="喫茶店">喫茶店を探す<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
       </div>
-      <ul class="club-list">
-        <li><a class="club-tile" href="#discover" data-search data-browse-genre="喫茶店">
-          <span class="club-badge">喫茶店<span>部</span></span><span class="club-caption">一杯を、ゆっくり</span>
-        </a></li>
-        <li><a class="club-tile" href="#discover" data-search data-browse-query="ナポリタン">
-          <span class="club-badge noodle">麺<span>部</span></span><span class="club-caption">次の一皿へ</span>
-        </a></li>
-        <li><a class="club-tile" href="#discover" data-search data-browse-genre="洋食">
-          <span class="club-badge western">洋食<span>部</span></span><span class="club-caption">いつものごちそう</span>
-        </a></li>
-      </ul>
     </section>
-    <div class="field-notes">
-      <article class="detour-card">
-        <div class="detour-copy">
-          <h3>きょうの寄り道</h3>
-          <p>窓ぎわの席で、焼きたての甘い香り。今日は時計を見ない午後にしよう。</p>
-          <div class="note-author"><span class="note-initial" aria-hidden="true">こ</span><div><strong>こはる</strong>喫茶店部のノート例</div></div>
-        </div>
-        <figure class="detour-image"><img data-image="interior" alt="" width="640" height="427" loading="lazy"></figure>
-      </article>
-      <article class="challenge-card">
-        <i data-lucide="coffee" aria-hidden="true"></i>
-        <div class="challenge-copy">
-          <p class="challenge-label">食べ歩きの課題</p>
-          <h3>喫茶店で、ひと息。</h3>
-          <p>気になっていた喫茶店へ。心地よかったひとときを、ノートにひとこと。</p>
-          <a class="school-text-link" href="#discover" data-search data-browse-genre="喫茶店">喫茶店を探す<i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </article>
-    </div>
   </section>
   <section class="shell video-section" id="video" aria-labelledby="video-title">
     <div class="video-panel">

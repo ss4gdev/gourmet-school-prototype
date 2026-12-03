@@ -12,6 +12,7 @@
   --gold:#efd19a; --pine:#223e36; --muted:#6b5346; --dark:#211713;
   --serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
   --sans:system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic UI",sans-serif;
+  --feature-name-size:30px;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth;scroll-padding-top:16px}
@@ -29,13 +30,14 @@ svg.icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;str
 .site-head {position:absolute;z-index:3;inset:0 0 auto;color:var(--cream)}
 .head-inner {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:17px 0 10px;border-bottom:1px solid #fff4e73d}
 .head-brand {display:grid;gap:6px;justify-items:start}
-.creator-strip {display:grid;gap:2px}
-.creator-label {margin:0;color:var(--gold);font-size:13px;font-weight:660;letter-spacing:.09em}
-.creator-links {display:flex;gap:9px;flex-wrap:wrap}
-.creator-link {display:inline-flex;align-items:center;gap:9px;min-height:60px;white-space:nowrap;border:1px solid #f0d7aa78;border-radius:34px;padding:5px 13px 5px 6px;background:#221814dc;color:var(--cream);font-size:14px;font-weight:660}
-.creator-link>img {width:48px;height:48px;border-radius:50%;flex:none;background:var(--cream)}
-.creator-link:hover,.mobile-tiktok:hover {background:#523729;color:#fff1d5}
-.creator-link .icon {color:var(--gold)}
+.creator-strip {display:grid;gap:5px}
+.creator-links {display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.creator-link,.creator-statement {font:700 var(--feature-name-size)/1.3 var(--serif)}
+.creator-link {display:inline-flex;align-items:center;gap:10px;min-height:48px;white-space:nowrap;color:var(--cream)}
+.creator-link>img {width:48px;height:48px;border-radius:50%;flex:none;background:var(--cream);border:1px solid #ecd9bc80}
+.creator-link:hover {color:var(--gold)}
+.creator-statement {margin:0;color:var(--gold)}
+.mobile-tiktok:hover {background:#523729;color:#fff1d5}
 .mobile-tiktok {display:none}
 .brand {display:inline-flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.05em;white-space:nowrap}
 .emblem {width:52px;height:52px;border-radius:50%;object-fit:contain}
@@ -63,7 +65,7 @@ svg.icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;str
 .hero-glow {background:linear-gradient(180deg,#1e1513c9 0%,transparent 24%,transparent 76%,#23140d73 100%)}
 .hero-spill {display:none}
 .hero-green {background:linear-gradient(115deg,#29443b,#152c27);clip-path:polygon(0 98%,51% 100%,0 100%)}
-.hero-inner {position:relative;padding-top:195px;padding-bottom:69px;z-index:3}
+.hero-inner {position:relative;padding-top:224px;padding-bottom:69px;z-index:3}
 .hero-copy {max-width:570px}
 .eyebrow {display:flex;align-items:center;gap:12px;margin:0 0 17px;font:600 15px/1.45 var(--serif);letter-spacing:.11em;color:var(--gold)}
 .eyebrow::before {content:"";width:33px;height:1px;background:currentColor;flex:none}
@@ -71,7 +73,7 @@ h1,h2,h3,p {margin-top:0}
 h1 {margin-bottom:28px;font:600 clamp(61px,6vw,95px)/1.17 var(--serif);letter-spacing:0}
 .hero h1 span {position:relative;display:block;width:max-content}
 .hero h1 span:last-child::after {content:"";position:absolute;height:10px;width:72%;right:11%;bottom:-6px;border-top:2px solid #d5a35fb5;border-radius:50%;transform:rotate(-4deg)}
-.feature-name {font:700 30px/1.3 var(--serif);letter-spacing:.06em;margin:0 0 8px}
+.feature-name {font:700 var(--feature-name-size)/1.3 var(--serif);letter-spacing:.06em;margin:0 0 8px}
 .dish {margin-bottom:15px;display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline;font-size:13px;letter-spacing:.045em}
 .dish strong {color:var(--gold);font:700 20px/1.3 var(--serif)}
 .feature-description {color:#f6e9d9;line-height:1.75;font-size:16px;margin-bottom:26px;letter-spacing:.035em;min-height:3.5em;white-space:pre-line}
@@ -138,29 +140,28 @@ dialog::backdrop {background:#20140fc9}
   .hero-color {clip-path:polygon(0 0,71% 0,55% 100%,0 100%)}
   .hero-photo {left:39%;width:61%}
   .top-nav {gap:10px}
-  .creator-region {display:none}
 }
 @media (max-width:770px) {
+  :root {--feature-name-size:21px}
   html {scroll-padding-top:9px}
   body {padding-bottom:calc(65px + env(safe-area-inset-bottom))}
   .shell {width:calc(100% - 44px)}
   .head-inner {padding:15px 0 0;border:0}
   .head-brand {gap:5px}
-  .creator-region {display:none}
-  .creator-link {font-size:13px;gap:7px;padding:5px 9px 5px 5px;min-height:54px}
-  .creator-link .icon {display:none}
+  .creator-links {gap:14px;align-items:start}
+  .creator-link {display:grid;justify-items:start;gap:3px}
   .creator-link>img {width:42px;height:42px}
   .mobile-tiktok {position:absolute;top:17px;right:0;display:flex;align-items:center;gap:5px;min-height:44px;border:1px solid #f7eee069;border-radius:24px;padding-inline:9px;font-size:11px;color:var(--cream)}
   .brand {font-size:22px;gap:10px}
   .emblem {width:43px;height:43px}
   .top-nav {display:none}
   .hero {display:block;min-height:calc(100svh - 65px - env(safe-area-inset-bottom))}
-  .hero-photo {inset:0 0 auto;width:100%;height:clamp(350px, 103vw, 535px);object-position:52% 59%;filter:brightness(.91) saturate(1.16)}
-  .hero-glow {height:184px;background:linear-gradient(155deg,#1b1512 7%,#261b15f5 71%,#231813b2);clip-path:polygon(0 0,100% 0,100% 76%,0 100%)}
+  .hero-photo {inset:0 0 auto;width:100%;height:clamp(369px, 108vw, 555px);object-position:52% 59%;filter:brightness(.91) saturate(1.16)}
+  .hero-glow {height:211px;background:linear-gradient(155deg,#1b1512 7%,#261b15f5 71%,#231813b2);clip-path:polygon(0 0,100% 0,100% 76%,0 100%)}
   .hero-spill {display:block;inset:auto 0 0;width:85%;margin-left:auto;height:44%;object-position:14% center;filter:brightness(.66) saturate(.91)}
-  .hero-color {inset:clamp(295px, 96vw, 496px) 0 0;background:radial-gradient(ellipse at 83% 1%,#8b493260 0%,transparent 53%),linear-gradient(142deg,#5b2b23 4%,#4f251f 58%,#321c16 97%);clip-path:polygon(0 10%,100% 0,100% 17%,92% 20%,85% 27%,80% 43%,77% 68%,72% 86%,65% 100%,0 100%)}
+  .hero-color {inset:clamp(314px, 101vw, 516px) 0 0;background:radial-gradient(ellipse at 83% 1%,#8b493260 0%,transparent 53%),linear-gradient(142deg,#5b2b23 4%,#4f251f 58%,#321c16 97%);clip-path:polygon(0 10%,100% 0,100% 17%,92% 20%,85% 27%,80% 43%,77% 68%,72% 86%,65% 100%,0 100%)}
   .hero-green {clip-path:polygon(37% 100%,100% 86%,100% 100%)}
-  .hero-inner {padding-top:clamp(379px, 110vw, 564px);padding-bottom:75px}
+  .hero-inner {padding-top:clamp(397px, 114.5vw, 583px);padding-bottom:69px}
   .hero-copy {max-width:none}
   .hero-slides {bottom:13px}
   .eyebrow {font-size:12px;gap:9px;margin-bottom:10px}
@@ -168,7 +169,7 @@ dialog::backdrop {background:#20140fc9}
   h1 {font-size:clamp(25px,8vw,52px);line-height:1.25;margin-bottom:19px;white-space:nowrap}
   .hero h1 span {display:inline}
   .hero h1 span:last-child::after {bottom:-5px;height:6px;width:86%}
-  .feature-name {font-size:21px;margin-bottom:6px}
+  .feature-name {margin-bottom:6px}
   .dish {font-size:11px;gap:7px;margin-bottom:11px}
   .dish strong {font-size:16px}
   .feature-description {font-size:14px;line-height:1.74;margin-bottom:17px}
@@ -196,12 +197,13 @@ dialog::backdrop {background:#20140fc9}
   .footer small {display:block;margin-top:4px}
 }
 @media (max-width:360px) {
-  .creator-link {font-size:12px;gap:6px}
+  :root {--feature-name-size:20px}
+  .creator-links {gap:8px}
   .creator-link>img {width:40px;height:40px}
   .shell {width:calc(100% - 30px)}
-  .hero-inner {padding-top:345px;padding-bottom:75px}
-  .hero-photo {height:355px}
-  .hero-color {top:301px}
+  .hero-inner {padding-top:366px;padding-bottom:69px}
+  .hero-photo {height:375px}
+  .hero-color {top:321px}
   .feature-description {font-size:12px}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -216,12 +218,12 @@ dialog::backdrop {background:#20140fc9}
   <div class="shell head-inner">
     <div class="head-brand">
       <a class="brand" href="#home"><img class="emblem" data-image="logo" alt="" width="52" height="52">グルメ学校</a>
-      <div class="creator-strip" aria-label="おすすめのInstagramアカウント">
-        <p class="creator-label">こちらもおすすめ</p>
+      <div class="creator-strip" role="group" aria-label="グルメ学校の監修">
         <div class="creator-links">
-          <a class="creator-link" href="https://www.instagram.com/foodoctor_fukuoka/" target="_blank" rel="noopener noreferrer" aria-label="ふーどくた｜福岡グルメ学会のInstagramを開く"><img data-image="foodoctor" alt="" width="30" height="30"><span>ふーどくた<span class="creator-region">｜福岡グルメ学会</span></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-          <a class="creator-link" href="https://www.instagram.com/chisana_gohobi/" target="_blank" rel="noopener noreferrer" aria-label="小さなご褒美グルメのInstagramを開く"><img data-image="gohobi" alt="" width="30" height="30"><span>小さなご褒美グルメ</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <a class="creator-link" href="https://www.instagram.com/foodoctor_fukuoka/" target="_blank" rel="noopener noreferrer"><img data-image="foodoctor" alt="" width="48" height="48"><span>ふーどくた</span></a>
+          <a class="creator-link" href="https://www.instagram.com/chisana_gohobi/" target="_blank" rel="noopener noreferrer"><img data-image="gohobi" alt="" width="48" height="48"><span>小さなご褒美グルメ</span></a>
         </div>
+        <p class="creator-statement">が監修しています。</p>
       </div>
     </div>
     <a class="mobile-tiktok" href="https://www.tiktok.com/@zyyykk_8" target="_blank" rel="noopener noreferrer">公式TikTok<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
@@ -461,12 +463,10 @@ const heroActions = hero.querySelector(".actions");
 const heroDetail = heroActions.querySelector("[data-detail]");
 const heroSave = heroActions.querySelector("[data-save]");
 const rotateButton = document.querySelector("#rotation-control");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let slideIndex = 0;
 let slidesReady = false;
-let autoRotate = !reducedMotion.matches;
+let autoRotate = true;
 let rotationTimer;
-let actionsHovered = false;
 
 function selectSlide(index) {
   if (slideIndex === index) return;
@@ -491,7 +491,7 @@ function selectSlide(index) {
 
 function canRotate() {
   return autoRotate && slidesReady && !document.hidden && !dialog.open &&
-    !actionsHovered && !heroActions.contains(document.activeElement);
+    !heroActions.querySelector(":focus-visible");
 }
 
 function scheduleSlide() {
@@ -524,23 +524,8 @@ rotateButton.addEventListener("click", () => {
 });
 heroActions.addEventListener("focusin", scheduleSlide);
 heroActions.addEventListener("focusout", () => queueMicrotask(scheduleSlide));
-heroActions.addEventListener("pointerenter", event => {
-  actionsHovered = event.pointerType === "mouse" || event.pointerType === "pen";
-  scheduleSlide();
-});
-heroActions.addEventListener("pointerleave", () => {
-  actionsHovered = false;
-  scheduleSlide();
-});
 dialog.addEventListener("close", scheduleSlide);
 document.addEventListener("visibilitychange", scheduleSlide);
-reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) {
-    autoRotate = false;
-    updateRotationButton();
-    scheduleSlide();
-  }
-});
 updateRotationButton();
 Promise.all(heroPhotos.map(photo => photo.decode())).then(() => {
   slidesReady = true;

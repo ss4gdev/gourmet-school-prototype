@@ -45,12 +45,25 @@ svg.icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;str
 .top-nav a.video-link {border:1px solid #f7eee069;border-radius:24px;padding-inline:16px;margin-left:3px}
 .hero {position:relative;isolation:isolate;color:var(--cream);background:#3a241c;display:grid;align-items:center;min-height:650px;overflow:hidden}
 .hero-photo,.hero-spill,.hero-color,.hero-glow,.hero-green {position:absolute;inset:0;pointer-events:none}
-.hero-photo {left:35%;object-position:52% 59%;height:100%;width:65%;filter:brightness(.88) saturate(1.13)}
+.hero-photo {left:35%;object-position:52% 59%;height:100%;width:65%;filter:brightness(.88) saturate(1.13);opacity:0}
+.hero-photo.is-current {opacity:1;z-index:1;transition:opacity .55s ease-in-out}
+.hero-photo.is-outgoing {opacity:1}
+.hero-photo[data-image="napolitan"] {object-position:57% 54%}
+.hero-photo[data-image="onigiri"] {object-position:62% 55%}
+.hero-color,.hero-glow,.hero-green {z-index:2}
+.hero-slides {position:absolute;right:max(22px,calc((100vw - 1280px)/2));bottom:20px;z-index:4;display:flex;align-items:center;gap:2px;padding:2px 6px;border:1px solid #f7eee06b;border-radius:28px;background:#211713e6;color:var(--cream)}
+.slide-dot,.rotation-control {display:grid;place-items:center;background:transparent;border:0;border-radius:24px;padding:0;color:inherit}
+.slide-dot {width:32px;height:44px}
+.slide-dot::after {content:"";width:8px;height:8px;border:1px solid var(--cream);border-radius:50%}
+.slide-dot[aria-current="true"]::after {background:var(--gold);border-color:var(--gold)}
+.rotation-control {width:43px;height:44px}
+.rotation-control:hover,.slide-dot:hover {background:#ffffff1d}
+.rotation-control .icon {width:17px;height:17px}
 .hero-color {background:radial-gradient(ellipse at 76% 58%,#723a2b 0%,transparent 62%),linear-gradient(144deg,#1f1713 13%,#44231c 45%,#5d2b23 84%);clip-path:polygon(0 0,64% 0,44% 100%,0 100%)}
 .hero-glow {background:linear-gradient(180deg,#1e1513c9 0%,transparent 24%,transparent 76%,#23140d73 100%)}
 .hero-spill {display:none}
 .hero-green {background:linear-gradient(115deg,#29443b,#152c27);clip-path:polygon(0 98%,51% 100%,0 100%)}
-.hero-inner {position:relative;padding-top:195px;padding-bottom:69px;z-index:2}
+.hero-inner {position:relative;padding-top:195px;padding-bottom:69px;z-index:3}
 .hero-copy {max-width:570px}
 .eyebrow {display:flex;align-items:center;gap:12px;margin:0 0 17px;font:600 15px/1.45 var(--serif);letter-spacing:.11em;color:var(--gold)}
 .eyebrow::before {content:"";width:33px;height:1px;background:currentColor;flex:none}
@@ -61,7 +74,7 @@ h1 {margin-bottom:28px;font:600 clamp(61px,6vw,95px)/1.17 var(--serif);letter-sp
 .feature-name {font:700 30px/1.3 var(--serif);letter-spacing:.06em;margin:0 0 8px}
 .dish {margin-bottom:15px;display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline;font-size:13px;letter-spacing:.045em}
 .dish strong {color:var(--gold);font:700 20px/1.3 var(--serif)}
-.feature-description {color:#f6e9d9;line-height:1.75;font-size:16px;margin-bottom:26px;letter-spacing:.035em}
+.feature-description {color:#f6e9d9;line-height:1.75;font-size:16px;margin-bottom:26px;letter-spacing:.035em;min-height:3.5em;white-space:pre-line}
 .actions {display:flex;gap:10px;align-items:center}
 .action {display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:49px;padding:10px 19px;border-radius:28px;border:1px solid transparent;font-size:14px;font-weight:680;white-space:nowrap}
 .main-action {min-width:146px;background:var(--cream);color:#342016}
@@ -147,8 +160,9 @@ dialog::backdrop {background:#20140fc9}
   .hero-spill {display:block;inset:auto 0 0;width:85%;margin-left:auto;height:44%;object-position:14% center;filter:brightness(.66) saturate(.91)}
   .hero-color {inset:clamp(295px, 96vw, 496px) 0 0;background:radial-gradient(ellipse at 83% 1%,#8b493260 0%,transparent 53%),linear-gradient(142deg,#5b2b23 4%,#4f251f 58%,#321c16 97%);clip-path:polygon(0 10%,100% 0,100% 17%,92% 20%,85% 27%,80% 43%,77% 68%,72% 86%,65% 100%,0 100%)}
   .hero-green {clip-path:polygon(37% 100%,100% 86%,100% 100%)}
-  .hero-inner {padding-top:clamp(379px, 110vw, 564px);padding-bottom:40px}
+  .hero-inner {padding-top:clamp(379px, 110vw, 564px);padding-bottom:75px}
   .hero-copy {max-width:none}
+  .hero-slides {bottom:13px}
   .eyebrow {font-size:12px;gap:9px;margin-bottom:10px}
   .eyebrow::before {width:25px}
   h1 {font-size:clamp(25px,8vw,52px);line-height:1.25;margin-bottom:19px;white-space:nowrap}
@@ -185,7 +199,7 @@ dialog::backdrop {background:#20140fc9}
   .creator-link {font-size:12px;gap:6px}
   .creator-link>img {width:40px;height:40px}
   .shell {width:calc(100% - 30px)}
-  .hero-inner {padding-top:345px;padding-bottom:33px}
+  .hero-inner {padding-top:345px;padding-bottom:75px}
   .hero-photo {height:355px}
   .hero-color {top:301px}
   .feature-description {font-size:12px}
@@ -222,7 +236,9 @@ dialog::backdrop {background:#20140fc9}
 </header>
 <main id="main">
   <section class="hero" id="home" aria-labelledby="feature-heading">
-    <img class="hero-photo" data-image="toast" alt="こんがり焼けたフレンチトーストとコーヒー" width="640" height="640" fetchpriority="high">
+    <img class="hero-photo is-current" data-image="toast" alt="こんがり焼けたフレンチトーストとコーヒー" width="640" height="640" fetchpriority="high">
+    <img class="hero-photo" data-image="napolitan" alt="窓辺のテーブルに並ぶナポリタン" width="1536" height="1024" decoding="async" aria-hidden="true">
+    <img class="hero-photo" data-image="onigiri" alt="おむすびと味噌汁、お漬物の定食" width="1536" height="1024" decoding="async" aria-hidden="true">
     <img class="hero-spill" data-image="interior" alt="" width="640" height="427">
     <div class="hero-color"></div><div class="hero-green"></div><div class="hero-glow"></div>
     <div class="shell hero-inner">
@@ -238,7 +254,12 @@ dialog::backdrop {background:#20140fc9}
         </div>
       </div>
     </div>
-
+    <div class="hero-slides" role="group" aria-label="料理写真の切り替え">
+      <button class="slide-dot" data-slide="0" aria-current="true" aria-label="フレンチトーストを表示"></button>
+      <button class="slide-dot" data-slide="1" aria-label="ナポリタンを表示"></button>
+      <button class="slide-dot" data-slide="2" aria-label="おむすび定食を表示"></button>
+      <button class="rotation-control" id="rotation-control" aria-label="写真の自動切り替えを一時停止"><i data-lucide="pause" aria-hidden="true"></i></button>
+    </div>
   </section>
   <section class="shell section" id="discover" aria-labelledby="discover-title">
     <div class="section-head">
@@ -432,6 +453,102 @@ document.addEventListener("click", event => {
   }
 });
 updateSaveButtons();
+
+const hero = document.querySelector(".hero");
+const heroPhotos = [...hero.querySelectorAll(".hero-photo")];
+const slideButtons = [...hero.querySelectorAll(".slide-dot")];
+const heroActions = hero.querySelector(".actions");
+const heroDetail = heroActions.querySelector("[data-detail]");
+const heroSave = heroActions.querySelector("[data-save]");
+const rotateButton = document.querySelector("#rotation-control");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let slideIndex = 0;
+let slidesReady = false;
+let autoRotate = !reducedMotion.matches;
+let rotationTimer;
+let actionsHovered = false;
+
+function selectSlide(index) {
+  if (slideIndex === index) return;
+  const shop = shops[index];
+  heroPhotos[slideIndex].classList.remove("is-current");
+  heroPhotos[slideIndex].setAttribute("aria-hidden", "true");
+  for (const photo of heroPhotos) photo.classList.remove("is-outgoing");
+  heroPhotos[slideIndex].classList.add("is-outgoing");
+  heroPhotos[index].classList.add("is-current");
+  heroPhotos[index].removeAttribute("aria-hidden");
+  slideButtons[slideIndex].removeAttribute("aria-current");
+  slideButtons[index].setAttribute("aria-current", "true");
+  slideIndex = index;
+
+  hero.querySelector(".feature-name").textContent = shop.name;
+  hero.querySelector(".dish strong").textContent = shop.dish;
+  hero.querySelector(".feature-description").textContent = shop.description.replace("。", "。\n");
+  heroDetail.dataset.detail = shop.id;
+  heroSave.dataset.save = shop.id;
+  updateSaveButtons();
+}
+
+function canRotate() {
+  return autoRotate && slidesReady && !document.hidden && !dialog.open &&
+    !actionsHovered && !heroActions.contains(document.activeElement);
+}
+
+function scheduleSlide() {
+  clearTimeout(rotationTimer);
+  if (!canRotate()) return;
+  rotationTimer = setTimeout(() => {
+    if (canRotate()) selectSlide((slideIndex + 1) % heroPhotos.length);
+    scheduleSlide();
+  }, 2000);
+}
+
+function updateRotationButton() {
+  const label = autoRotate ? "写真の自動切り替えを一時停止" : "写真の自動切り替えを再開";
+  rotateButton.setAttribute("aria-label", label);
+  rotateButton.title = label;
+  rotateButton.innerHTML = icon(autoRotate ? "pause" : "play");
+  paintIcons();
+}
+
+for (const button of slideButtons) {
+  button.addEventListener("click", () => {
+    selectSlide(Number(button.dataset.slide));
+    scheduleSlide();
+  });
+}
+rotateButton.addEventListener("click", () => {
+  autoRotate = !autoRotate;
+  updateRotationButton();
+  scheduleSlide();
+});
+heroActions.addEventListener("focusin", scheduleSlide);
+heroActions.addEventListener("focusout", () => queueMicrotask(scheduleSlide));
+heroActions.addEventListener("pointerenter", event => {
+  actionsHovered = event.pointerType === "mouse" || event.pointerType === "pen";
+  scheduleSlide();
+});
+heroActions.addEventListener("pointerleave", () => {
+  actionsHovered = false;
+  scheduleSlide();
+});
+dialog.addEventListener("close", scheduleSlide);
+document.addEventListener("visibilitychange", scheduleSlide);
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) {
+    autoRotate = false;
+    updateRotationButton();
+    scheduleSlide();
+  }
+});
+updateRotationButton();
+Promise.all(heroPhotos.map(photo => photo.decode())).then(() => {
+  slidesReady = true;
+  scheduleSlide();
+}).catch(() => {
+  autoRotate = false;
+  updateRotationButton();
+});
 </script>
 </body>
 </html>

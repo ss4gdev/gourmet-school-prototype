@@ -30,16 +30,16 @@ svg.icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;str
 .head-inner {position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:17px 0 10px;border-bottom:1px solid #fff4e73d}
 .head-brand {display:grid;gap:6px;justify-items:start}
 .creator-strip {display:grid;gap:2px}
-.creator-label {margin:0;color:var(--gold);font-size:11px;font-weight:660;letter-spacing:.09em}
-.creator-links {display:flex;gap:7px;flex-wrap:wrap}
-.creator-link {display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap;border:1px solid #f0d7aa59;border-radius:24px;padding:4px 9px 4px 5px;background:#221814b8;color:var(--cream);font-size:11px;font-weight:620}
-.creator-link>img {width:30px;height:30px;border-radius:50%;flex:none;background:var(--cream)}
+.creator-label {margin:0;color:var(--gold);font-size:13px;font-weight:660;letter-spacing:.09em}
+.creator-links {display:flex;gap:9px;flex-wrap:wrap}
+.creator-link {display:inline-flex;align-items:center;gap:9px;min-height:60px;white-space:nowrap;border:1px solid #f0d7aa78;border-radius:34px;padding:5px 13px 5px 6px;background:#221814dc;color:var(--cream);font-size:14px;font-weight:660}
+.creator-link>img {width:48px;height:48px;border-radius:50%;flex:none;background:var(--cream)}
 .creator-link:hover,.mobile-tiktok:hover {background:#523729;color:#fff1d5}
 .creator-link .icon {color:var(--gold)}
 .mobile-tiktok {display:none}
 .brand {display:inline-flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.05em;white-space:nowrap}
 .emblem {width:52px;height:52px;border-radius:50%;object-fit:contain}
-.top-nav {display:flex;gap:25px;align-items:center;margin-top:4px}
+.top-nav {position:absolute;top:21px;right:0;display:flex;gap:25px;align-items:center}
 .top-nav button,.top-nav a {display:inline-flex;align-items:center;gap:8px;color:inherit;background:none;border:0;padding:8px 4px;font-size:14px;min-height:44px;white-space:nowrap}
 .top-nav button:hover,.top-nav a:hover {color:var(--gold)}
 .top-nav a.video-link {border:1px solid #f7eee069;border-radius:24px;padding-inline:16px;margin-left:3px}
@@ -50,7 +50,7 @@ svg.icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;str
 .hero-glow {background:linear-gradient(180deg,#1e1513c9 0%,transparent 24%,transparent 76%,#23140d73 100%)}
 .hero-spill {display:none}
 .hero-green {background:linear-gradient(115deg,#29443b,#152c27);clip-path:polygon(0 98%,51% 100%,0 100%)}
-.hero-inner {position:relative;padding-top:174px;padding-bottom:69px;z-index:2}
+.hero-inner {position:relative;padding-top:195px;padding-bottom:69px;z-index:2}
 .hero-copy {max-width:570px}
 .eyebrow {display:flex;align-items:center;gap:12px;margin:0 0 17px;font:600 15px/1.45 var(--serif);letter-spacing:.11em;color:var(--gold)}
 .eyebrow::before {content:"";width:33px;height:1px;background:currentColor;flex:none}
@@ -134,15 +134,16 @@ dialog::backdrop {background:#20140fc9}
   .head-inner {padding:15px 0 0;border:0}
   .head-brand {gap:5px}
   .creator-region {display:none}
-  .creator-link {font-size:11px;gap:5px;padding-right:8px}
-  .creator-link>img {width:27px;height:27px}
+  .creator-link {font-size:13px;gap:7px;padding:5px 9px 5px 5px;min-height:54px}
+  .creator-link .icon {display:none}
+  .creator-link>img {width:42px;height:42px}
   .mobile-tiktok {position:absolute;top:17px;right:0;display:flex;align-items:center;gap:5px;min-height:44px;border:1px solid #f7eee069;border-radius:24px;padding-inline:9px;font-size:11px;color:var(--cream)}
   .brand {font-size:22px;gap:10px}
   .emblem {width:43px;height:43px}
   .top-nav {display:none}
   .hero {display:block;min-height:calc(100svh - 65px - env(safe-area-inset-bottom))}
   .hero-photo {inset:0 0 auto;width:100%;height:clamp(350px, 103vw, 535px);object-position:52% 59%;filter:brightness(.91) saturate(1.16)}
-  .hero-glow {height:166px;background:linear-gradient(155deg,#1b1512 7%,#261b15f5 71%,#231813b2);clip-path:polygon(0 0,100% 0,100% 76%,0 100%)}
+  .hero-glow {height:184px;background:linear-gradient(155deg,#1b1512 7%,#261b15f5 71%,#231813b2);clip-path:polygon(0 0,100% 0,100% 76%,0 100%)}
   .hero-spill {display:block;inset:auto 0 0;width:85%;margin-left:auto;height:44%;object-position:14% center;filter:brightness(.66) saturate(.91)}
   .hero-color {inset:clamp(295px, 96vw, 496px) 0 0;background:radial-gradient(ellipse at 83% 1%,#8b493260 0%,transparent 53%),linear-gradient(142deg,#5b2b23 4%,#4f251f 58%,#321c16 97%);clip-path:polygon(0 10%,100% 0,100% 17%,92% 20%,85% 27%,80% 43%,77% 68%,72% 86%,65% 100%,0 100%)}
   .hero-green {clip-path:polygon(37% 100%,100% 86%,100% 100%)}
@@ -181,6 +182,8 @@ dialog::backdrop {background:#20140fc9}
   .footer small {display:block;margin-top:4px}
 }
 @media (max-width:360px) {
+  .creator-link {font-size:12px;gap:6px}
+  .creator-link>img {width:40px;height:40px}
   .shell {width:calc(100% - 30px)}
   .hero-inner {padding-top:345px;padding-bottom:33px}
   .hero-photo {height:355px}

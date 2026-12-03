@@ -500,7 +500,7 @@ function scheduleSlide() {
   rotationTimer = setTimeout(() => {
     if (canRotate()) selectSlide((slideIndex + 1) % heroPhotos.length);
     scheduleSlide();
-  }, 2000);
+  }, 3000);
 }
 
 function updateRotationButton() {
